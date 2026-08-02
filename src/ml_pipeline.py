@@ -213,8 +213,8 @@ class MLPipeline:
         return iso_forest, self.metrics['anomaly_detection']
     
     def model_explainability(self):
-        """Generate feature importance for model interpretability"""
-        print("  → Model Explainability (Feature Importance)")
+        """Generate feature importance for model interpretability using sklearn"""
+        print("  → Model Explainability (sklearn Feature Importance)")
         
         if 'random_forest' not in self.models:
             self.predictive_modeling()
@@ -360,7 +360,7 @@ class MLPipeline:
                 'algorithm': 'Isolation Forest',
                 'results': self.metrics.get('anomaly_detection', {})
             },
-            'feature_importance': self.metrics.get('explainability', {}).get('feature_importance', {}).to_dict('records') if 'explainability' in self.metrics else []
+            'feature_importance': self.metrics.get('explainability', {}).get('feature_importance', pd.DataFrame()).to_dict('records') if 'explainability' in self.metrics and 'feature_importance' in self.metrics['explainability'] else []
         }
         
         # Save JSON report
@@ -411,6 +411,9 @@ class MLPipeline:
                 md_report += f"{i}. **{feat['feature']}:** {feat['importance']:.4f}\n"
         else:
             md_report += "No feature importance data available.\n"
+        
+        md_report += """
+*Note: Feature importance calculated using sklearn's built-in feature_importances_ attribute based on Gini impurity*
         
         md_report += f"""
 ## Files Generated

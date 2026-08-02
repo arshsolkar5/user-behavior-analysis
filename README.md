@@ -137,7 +137,7 @@ user_behavior_analysis/
 - **Rate:** ~5% anomaly detection rate
 
 ### Model Explainability
-- **Feature Importance:** SHAP-based analysis
+- **Feature Importance:** sklearn-based analysis
 - **Top Features:** Pages per minute, feature usage, premium status
 - **Visualization:** Feature importance plots
 
