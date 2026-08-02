@@ -7,11 +7,12 @@ from src.analysis import (
     city_engagement, day_of_week_pattern
 )
 from src.visualize import run_all_plots
+from src.ml_pipeline import run_ml_pipeline
 
 BANNER = """
 ╔══════════════════════════════════════════════════╗
-║     User Behavior & Engagement Analysis          ║
-║     Full Pipeline Runner                         ║
+║     AI-Enhanced User Behavior Analysis           ║
+║     Analytics Pipeline                            ║
 ╚══════════════════════════════════════════════════╝
 """
 
@@ -120,13 +121,19 @@ def main():
     print_section("STEP 4: Generating Visualizations")
     run_all_plots(df)
 
-    # Step 5 — Summary
+    # Step 5 — ML Pipeline (Advanced AI Features)
+    print_section("STEP 5: Running ML Pipeline")
+    pipeline, models, metrics = run_ml_pipeline(df)
+
+    # Step 6 — Summary
     print_summary(df)
 
     elapsed = round(time.time() - start, 2)
-    print(f"  Pipeline completed in {elapsed}s")
-    print("\n  Plots saved to  : outputs/plots/")
-    print("  Clean data at   : data/processed/user_behavior_clean.csv\n")
+    print(f"  Total pipeline completed in {elapsed}s")
+    print("\n  Plots saved to     : outputs/plots/")
+    print("  Clean data at      : data/processed/user_behavior_clean.csv")
+    print("  ML models trained  : Random Forest, K-Means, Isolation Forest")
+    print("  ML metrics saved   : Integrated in pipeline output\n")
 
 
 if __name__ == "__main__":
